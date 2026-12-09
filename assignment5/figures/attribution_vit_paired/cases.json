@@ -1,0 +1,78 @@
+{
+  "normalization": "逐图上采样后 min-max；常数图置零",
+  "target": "预测类别 logit（Grad-CAM）；CLS 信息流（rollout）",
+  "cases": [
+    {
+      "index": 1784,
+      "group": "paired",
+      "truth": 6,
+      "pred": 6,
+      "confidence": 0.8981742262840271,
+      "figure": "paired_1784.png",
+      "grid": "paired_1784_7x7.npy",
+      "checks": {
+        "attention_forward_max_delta": 1.30385160446167e-08
+      }
+    },
+    {
+      "index": 449,
+      "group": "paired",
+      "truth": 6,
+      "pred": 6,
+      "confidence": 0.9266758561134338,
+      "figure": "paired_0449.png",
+      "grid": "paired_0449_7x7.npy",
+      "checks": {
+        "attention_forward_max_delta": 5.587935447692871e-09
+      }
+    },
+    {
+      "index": 1196,
+      "group": "paired",
+      "truth": 2,
+      "pred": 5,
+      "confidence": 0.5028245449066162,
+      "figure": "paired_1196.png",
+      "grid": "paired_1196_7x7.npy",
+      "checks": {
+        "attention_forward_max_delta": 1.7881393432617188e-07
+      }
+    },
+    {
+      "index": 1336,
+      "group": "paired",
+      "truth": 4,
+      "pred": 5,
+      "confidence": 0.6391012072563171,
+      "figure": "paired_1336.png",
+      "grid": "paired_1336_7x7.npy",
+      "checks": {
+        "attention_forward_max_delta": 2.9802322387695312e-08
+      }
+    },
+    {
+      "index": 408,
+      "group": "paired",
+      "truth": 0,
+      "pred": 1,
+      "confidence": 0.7209408283233643,
+      "figure": "paired_0408.png",
+      "grid": "paired_0408_7x7.npy",
+      "checks": {
+        "attention_forward_max_delta": 7.450580596923828e-09
+      }
+    },
+    {
+      "index": 1585,
+      "group": "paired",
+      "truth": 4,
+      "pred": 5,
+      "confidence": 0.8335027098655701,
+      "figure": "paired_1585.png",
+      "grid": "paired_1585_7x7.npy",
+      "checks": {
+        "attention_forward_max_delta": 3.725290298461914e-08
+      }
+    }
+  ]
+}

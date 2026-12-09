@@ -1,0 +1,23 @@
+{
+  "scope": "??????????????????????",
+  "unit_tests_passed": 9,
+  "smoke_complete": true,
+  "inference_contract": {
+    "cnn_s0.metrics": {
+      "repeat_csv_identical": true,
+      "batch_max_abs_delta": 2.9802322387695312e-08,
+      "row_sum_max_error": 2.384185791015625e-07
+    },
+    "mlp_s0.metrics": {
+      "repeat_csv_identical": true,
+      "batch_max_abs_delta": 4.470348358154297e-08,
+      "row_sum_max_error": 2.384185791015625e-07
+    },
+    "vit_s0.metrics": {
+      "repeat_csv_identical": true,
+      "batch_max_abs_delta": 4.470348358154297e-08,
+      "row_sum_max_error": 2.384185791015625e-07
+    }
+  },
+  "formal_experiments_at_verification": "已启动；最终进度以 status.py 和 acceptance.json 为准"
+}

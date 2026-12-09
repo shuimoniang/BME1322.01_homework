@@ -1,0 +1,96 @@
+{
+  "normalization": "逐图上采样后 min-max；常数图置零",
+  "target": "预测类别 logit（Grad-CAM）；CLS 信息流（rollout）",
+  "cases": [
+    {
+      "index": 1784,
+      "group": "correct_high",
+      "truth": 6,
+      "pred": 6,
+      "confidence": 0.9992984533309937,
+      "figure": "correct_high_1784.png",
+      "grid": "correct_high_1784_7x7.npy",
+      "checks": {
+        "relu_max_error": 0.0,
+        "gap_logit_conservation_error": 0.0,
+        "raw_min": -0.028770679607987404,
+        "raw_max": 0.3255496025085449
+      }
+    },
+    {
+      "index": 449,
+      "group": "correct_high",
+      "truth": 6,
+      "pred": 6,
+      "confidence": 0.9988921284675598,
+      "figure": "correct_high_0449.png",
+      "grid": "correct_high_0449_7x7.npy",
+      "checks": {
+        "relu_max_error": 0.0,
+        "gap_logit_conservation_error": 0.0,
+        "raw_min": -0.03380186855792999,
+        "raw_max": 0.32355257868766785
+      }
+    },
+    {
+      "index": 1196,
+      "group": "correct_low",
+      "truth": 2,
+      "pred": 2,
+      "confidence": 0.2818430960178375,
+      "figure": "correct_low_1196.png",
+      "grid": "correct_low_1196_7x7.npy",
+      "checks": {
+        "relu_max_error": 0.0,
+        "gap_logit_conservation_error": 2.2351741790771484e-08,
+        "raw_min": -0.02820194512605667,
+        "raw_max": 0.02728325128555298
+      }
+    },
+    {
+      "index": 1336,
+      "group": "correct_low",
+      "truth": 4,
+      "pred": 4,
+      "confidence": 0.2830914855003357,
+      "figure": "correct_low_1336.png",
+      "grid": "correct_low_1336_7x7.npy",
+      "checks": {
+        "relu_max_error": 0.0,
+        "gap_logit_conservation_error": 9.685754776000977e-08,
+        "raw_min": -0.04900011792778969,
+        "raw_max": 0.060955699533224106
+      }
+    },
+    {
+      "index": 408,
+      "group": "wrong",
+      "truth": 0,
+      "pred": 1,
+      "confidence": 0.8996943831443787,
+      "figure": "wrong_0408.png",
+      "grid": "wrong_0408_7x7.npy",
+      "checks": {
+        "relu_max_error": 0.0,
+        "gap_logit_conservation_error": 2.384185791015625e-07,
+        "raw_min": 0.005553891882300377,
+        "raw_max": 0.11952371895313263
+      }
+    },
+    {
+      "index": 1585,
+      "group": "wrong",
+      "truth": 4,
+      "pred": 5,
+      "confidence": 0.8879880309104919,
+      "figure": "wrong_1585.png",
+      "grid": "wrong_1585_7x7.npy",
+      "checks": {
+        "relu_max_error": 0.0,
+        "gap_logit_conservation_error": 0.0,
+        "raw_min": 0.006898307241499424,
+        "raw_max": 0.08839699625968933
+      }
+    }
+  ]
+}

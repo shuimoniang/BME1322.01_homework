@@ -1,0 +1,18 @@
+{
+  "reference_all_pass": false,
+  "attribution_review_complete": false,
+  "missing_attribution_notes": [
+    "cnn_1784",
+    "cnn_449",
+    "cnn_1196",
+    "cnn_1336",
+    "cnn_408",
+    "cnn_1585",
+    "vit_797",
+    "vit_449",
+    "vit_1529",
+    "vit_1663",
+    "vit_895",
+    "vit_1629"
+  ]
+}
