@@ -1,0 +1,879 @@
+{
+  "A": {
+    "n": 651,
+    "malignant": 166,
+    "benign": 485,
+    "correct": 491,
+    "fn": 85,
+    "fp": 75,
+    "p1": 116,
+    "p2": 66,
+    "exits": 74,
+    "before": 41,
+    "after": 56,
+    "fixed": 25,
+    "harmed": 10,
+    "handoff": 42,
+    "auto": 609,
+    "auto_correct": 481,
+    "auc_pooled": 0.7400198733076636,
+    "auc_weighted": 0.7437472454491567,
+    "auc_by_fold": {
+      "cv1": 0.8153426318981201,
+      "cv2": 0.7022805373320837,
+      "cv3": 0.7191502655420182,
+      "cv4": 0.7628865979381444,
+      "cv5": 0.7185254607935021
+    },
+    "exit_before_pct": 55.4,
+    "exit_after_pct": 75.7,
+    "net": 15,
+    "net_pp": 20.3,
+    "max_probability_error": 2.220446049250313e-16,
+    "verified_decisions": 833,
+    "auc_weighting": "按各测试折样本数加权。退出前后均为同一批退出灰区的 74 例。"
+  },
+  "timing": {
+    "first_batch_total_s": 0.02440039999783039,
+    "feature_file_read_parse_index_s": 0.02181759988889098,
+    "first_compute_s": 0.0025828001089394093,
+    "mean_ms": 0.0036500819252432157,
+    "p95_ms": 0.0041,
+    "warm_batch_median_s": 0.0023784000077284873,
+    "warm_batches_s": [
+      0.0023950000759214163,
+      0.002361399936489761,
+      0.002372700022533536,
+      0.002512600040063262,
+      0.0024123999755829573,
+      0.002557900035753846,
+      0.0025323000736534595,
+      0.0023660999722778797,
+      0.0023560000117868185,
+      0.0024275999749079347,
+      0.0023961999686434865,
+      0.002892900025472045,
+      0.0023747000377625227,
+      0.0023395000025629997,
+      0.0023572000209242105,
+      0.0023999999975785613,
+      0.002382099977694452,
+      0.0025892999256029725,
+      0.0024113000836223364,
+      0.0023524999851360917,
+      0.0023671999806538224,
+      0.002350199967622757,
+      0.002445099991746247,
+      0.0023352999705821276,
+      0.0025083000073209405,
+      0.0023354000877588987,
+      0.0023189999628812075,
+      0.0023621999425813556,
+      0.002314200042746961,
+      0.0033074000384658575
+    ],
+    "peak_process_working_set_MB": 186.888192,
+    "VRAM_MB": null,
+    "VRAM_reason": "CPU only",
+    "scope": "First batch includes reading and parsing two sealed feature archives, indexing and scoring. Single-case timings: 30 warm passes x 651, reading precomputed heads, memberships, similarity gaps and sealed P1/P2 probabilities in RAM, recomputing Platt, FairCal, fusion and routing. Excludes imports, raw image encoding, library search, P1/P2 model inference, Qwen, UI and labels. OS file cache uncontrolled. RAM includes imported libraries.",
+    "first_batch_amortized_ms": 0.037481413207112735,
+    "method_zh": "首次批处理计入封存特征文件读取和解析。单例均值和 P95 来自内存中 30 遍逐例计时。重算肤色调权、Platt、近邻映射、融合、FairCal 和三级路由，P1/P2 使用封存概率。未计图像编码、检索、补查模型推理、Qwen 和界面开销。"
+  },
+  "environment": {
+    "cpu": "Intel Core Ultra 9 285K",
+    "installed_ram_bytes": 68135153664,
+    "logical_cpus": 24,
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:36:12) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.12.0.dev20260408+cu128",
+    "numpy": "2.4.6",
+    "device": "CPU"
+  },
+  "archives": {
+    "scale_private.json": "900b509564285fbf1023528210c7a7381b4245f58563e397c2a10cfc3318c350",
+    "visual_bound.json": "1cf978d749edefb95e7a05757ddebfc56b49d49ea1cee153670772737f6681a7"
+  },
+  "B": {
+    "initial": [
+      {
+        "arm": "baseline",
+        "fold": "all",
+        "n": 651,
+        "auc": 0.7402434480188796,
+        "ap": 0.5169128045420193,
+        "brier": 0.16008260563704957,
+        "fn": 86,
+        "fp": 74,
+        "correct": 491,
+        "gray": 122,
+        "cross": 0
+      },
+      {
+        "arm": "baseline",
+        "fold": 0,
+        "n": 131,
+        "auc": 0.8144329896907216,
+        "ap": 0.6843565287584465,
+        "brier": 0.14603593894132033,
+        "fn": 14,
+        "fp": 10,
+        "correct": 107,
+        "gray": 25,
+        "cross": 0
+      },
+      {
+        "arm": "baseline",
+        "fold": 1,
+        "n": 130,
+        "auc": 0.7029053420805998,
+        "ap": 0.5855154256140578,
+        "brier": 0.15951039389651744,
+        "fn": 14,
+        "fp": 28,
+        "correct": 88,
+        "gray": 24,
+        "cross": 0
+      },
+      {
+        "arm": "baseline",
+        "fold": 2,
+        "n": 130,
+        "auc": 0.7213370821618244,
+        "ap": 0.5522643376866512,
+        "brier": 0.16113577860146722,
+        "fn": 22,
+        "fp": 5,
+        "correct": 103,
+        "gray": 22,
+        "cross": 0
+      },
+      {
+        "arm": "baseline",
+        "fold": 3,
+        "n": 130,
+        "auc": 0.7635114026866604,
+        "ap": 0.519013591396682,
+        "brier": 0.1617651710226062,
+        "fn": 19,
+        "fp": 12,
+        "correct": 99,
+        "gray": 21,
+        "cross": 0
+      },
+      {
+        "arm": "baseline",
+        "fold": 4,
+        "n": 130,
+        "auc": 0.717900656044986,
+        "ap": 0.4289549145143878,
+        "brier": 0.17207379700561143,
+        "fn": 17,
+        "fp": 19,
+        "correct": 94,
+        "gray": 30,
+        "cross": 0
+      },
+      {
+        "arm": "C",
+        "fold": "all",
+        "n": 651,
+        "auc": 0.7455347161843249,
+        "ap": 0.53079061613191,
+        "brier": 0.1600765290260576,
+        "fn": 85,
+        "fp": 67,
+        "correct": 499,
+        "gray": 120,
+        "cross": 10
+      },
+      {
+        "arm": "C",
+        "fold": 0,
+        "n": 131,
+        "auc": 0.8244390539721044,
+        "ap": 0.7041434483445702,
+        "brier": 0.1473831714714716,
+        "fn": 14,
+        "fp": 7,
+        "correct": 110,
+        "gray": 19,
+        "cross": 3
+      },
+      {
+        "arm": "C",
+        "fold": 1,
+        "n": 130,
+        "auc": 0.7060293658231803,
+        "ap": 0.5856419243899912,
+        "brier": 0.16028957152178017,
+        "fn": 14,
+        "fp": 28,
+        "correct": 88,
+        "gray": 24,
+        "cross": 0
+      },
+      {
+        "arm": "C",
+        "fold": 2,
+        "n": 130,
+        "auc": 0.7228990940331147,
+        "ap": 0.5647965873749202,
+        "brier": 0.1598069650281874,
+        "fn": 23,
+        "fp": 5,
+        "correct": 102,
+        "gray": 25,
+        "cross": 1
+      },
+      {
+        "arm": "C",
+        "fold": 3,
+        "n": 130,
+        "auc": 0.7622617931896283,
+        "ap": 0.5535739279175799,
+        "brier": 0.16152995572152654,
+        "fn": 18,
+        "fp": 9,
+        "correct": 103,
+        "gray": 20,
+        "cross": 4
+      },
+      {
+        "arm": "C",
+        "fold": 4,
+        "n": 130,
+        "auc": 0.7194626679162761,
+        "ap": 0.4310047711250481,
+        "brier": 0.1714706225992807,
+        "fn": 16,
+        "fp": 18,
+        "correct": 96,
+        "gray": 32,
+        "cross": 2
+      },
+      {
+        "arm": "two",
+        "fold": "all",
+        "n": 651,
+        "auc": 0.7470997391628369,
+        "ap": 0.5310308355817094,
+        "brier": 0.15945723239335488,
+        "fn": 84,
+        "fp": 68,
+        "correct": 499,
+        "gray": 119,
+        "cross": 14
+      },
+      {
+        "arm": "two",
+        "fold": 0,
+        "n": 131,
+        "auc": 0.8241358399029716,
+        "ap": 0.7040327226474081,
+        "brier": 0.14703448527185858,
+        "fn": 14,
+        "fp": 6,
+        "correct": 111,
+        "gray": 22,
+        "cross": 4
+      },
+      {
+        "arm": "two",
+        "fold": 1,
+        "n": 130,
+        "auc": 0.7050921587004061,
+        "ap": 0.6013516884832211,
+        "brier": 0.15967116520241648,
+        "fn": 14,
+        "fp": 30,
+        "correct": 86,
+        "gray": 23,
+        "cross": 2
+      },
+      {
+        "arm": "two",
+        "fold": 2,
+        "n": 130,
+        "auc": 0.7203998750390503,
+        "ap": 0.5524931491429457,
+        "brier": 0.15973914535066325,
+        "fn": 23,
+        "fp": 5,
+        "correct": 102,
+        "gray": 24,
+        "cross": 1
+      },
+      {
+        "arm": "two",
+        "fold": 3,
+        "n": 130,
+        "auc": 0.7691346454233052,
+        "ap": 0.5511319315283392,
+        "brier": 0.16112515385390822,
+        "fn": 17,
+        "fp": 10,
+        "correct": 103,
+        "gray": 19,
+        "cross": 4
+      },
+      {
+        "arm": "two",
+        "fold": 4,
+        "n": 130,
+        "auc": 0.7241487035301468,
+        "ap": 0.43778296157944274,
+        "brier": 0.16981177188117014,
+        "fn": 16,
+        "fp": 17,
+        "correct": 97,
+        "gray": 31,
+        "cross": 3
+      },
+      {
+        "arm": "M2",
+        "fold": "all",
+        "n": 651,
+        "auc": 0.7468140603651721,
+        "ap": 0.5334079601386313,
+        "brier": 0.15974107781171093,
+        "fn": 87,
+        "fp": 64,
+        "correct": 500,
+        "gray": 119,
+        "cross": 15
+      },
+      {
+        "arm": "M2",
+        "fold": 0,
+        "n": 131,
+        "auc": 0.8253486961795027,
+        "ap": 0.7055642267249359,
+        "brier": 0.14667735926235093,
+        "fn": 16,
+        "fp": 5,
+        "correct": 110,
+        "gray": 19,
+        "cross": 7
+      },
+      {
+        "arm": "M2",
+        "fold": 1,
+        "n": 130,
+        "auc": 0.7050921587004062,
+        "ap": 0.5884107077209293,
+        "brier": 0.16062965185913083,
+        "fn": 14,
+        "fp": 28,
+        "correct": 88,
+        "gray": 24,
+        "cross": 0
+      },
+      {
+        "arm": "M2",
+        "fold": 2,
+        "n": 130,
+        "auc": 0.7272727272727273,
+        "ap": 0.5637660394253113,
+        "brier": 0.15971737935086386,
+        "fn": 23,
+        "fp": 5,
+        "correct": 102,
+        "gray": 25,
+        "cross": 1
+      },
+      {
+        "arm": "M2",
+        "fold": 3,
+        "n": 130,
+        "auc": 0.7710090596688535,
+        "ap": 0.5525646304235154,
+        "brier": 0.16089163421415675,
+        "fn": 17,
+        "fp": 9,
+        "correct": 104,
+        "gray": 20,
+        "cross": 5
+      },
+      {
+        "arm": "M2",
+        "fold": 4,
+        "n": 130,
+        "auc": 0.7163386441736957,
+        "ap": 0.425556967320105,
+        "brier": 0.17088985451473956,
+        "fn": 17,
+        "fp": 17,
+        "correct": 96,
+        "gray": 31,
+        "cross": 2
+      }
+    ],
+    "routes": [
+      {
+        "arm": "baseline",
+        "extra": false,
+        "p1": 122,
+        "p2": 66,
+        "handoff": 43,
+        "auto": 608,
+        "correct": 478,
+        "accuracy": 0.7861842105263158,
+        "fn": 93,
+        "fp": 37
+      },
+      {
+        "arm": "baseline",
+        "extra": true,
+        "p1": 122,
+        "p2": 66,
+        "handoff": 43,
+        "auto": 608,
+        "correct": 478,
+        "accuracy": 0.7861842105263158,
+        "fn": 93,
+        "fp": 37
+      },
+      {
+        "arm": "C",
+        "extra": false,
+        "p1": 120,
+        "p2": 65,
+        "handoff": 44,
+        "auto": 607,
+        "correct": 482,
+        "accuracy": 0.7940691927512356,
+        "fn": 89,
+        "fp": 36
+      },
+      {
+        "arm": "C",
+        "extra": true,
+        "p1": 127,
+        "p2": 67,
+        "handoff": 44,
+        "auto": 607,
+        "correct": 482,
+        "accuracy": 0.7940691927512356,
+        "fn": 89,
+        "fp": 36
+      },
+      {
+        "arm": "two",
+        "extra": false,
+        "p1": 119,
+        "p2": 65,
+        "handoff": 44,
+        "auto": 607,
+        "correct": 483,
+        "accuracy": 0.7957166392092258,
+        "fn": 88,
+        "fp": 36
+      },
+      {
+        "arm": "two",
+        "extra": true,
+        "p1": 131,
+        "p2": 68,
+        "handoff": 45,
+        "auto": 606,
+        "correct": 482,
+        "accuracy": 0.7953795379537953,
+        "fn": 90,
+        "fp": 34
+      },
+      {
+        "arm": "M2",
+        "extra": false,
+        "p1": 119,
+        "p2": 65,
+        "handoff": 44,
+        "auto": 607,
+        "correct": 482,
+        "accuracy": 0.7940691927512356,
+        "fn": 91,
+        "fp": 34
+      },
+      {
+        "arm": "M2",
+        "extra": true,
+        "p1": 132,
+        "p2": 68,
+        "handoff": 45,
+        "auto": 606,
+        "correct": 481,
+        "accuracy": 0.7937293729372937,
+        "fn": 91,
+        "fp": 34
+      }
+    ],
+    "paired": [
+      {
+        "control": "baseline",
+        "stage": "initial",
+        "n": 651,
+        "fixed": 12,
+        "harmed": 3,
+        "net": 9,
+        "low": 2.0,
+        "high": 17.0
+      },
+      {
+        "control": "baseline",
+        "stage": "gray",
+        "n": 606,
+        "fixed": 6,
+        "harmed": 3,
+        "net": 3,
+        "low": -3.0,
+        "high": 9.0
+      },
+      {
+        "control": "baseline",
+        "stage": "extra",
+        "n": 605,
+        "fixed": 4,
+        "harmed": 2,
+        "net": 2,
+        "low": -3.0,
+        "high": 7.0
+      },
+      {
+        "control": "C",
+        "stage": "initial",
+        "n": 651,
+        "fixed": 5,
+        "harmed": 4,
+        "net": 1,
+        "low": -5.0,
+        "high": 7.0
+      },
+      {
+        "control": "C",
+        "stage": "gray",
+        "n": 606,
+        "fixed": 4,
+        "harmed": 3,
+        "net": 1,
+        "low": -4.0,
+        "high": 6.0
+      },
+      {
+        "control": "C",
+        "stage": "extra",
+        "n": 605,
+        "fixed": 2,
+        "harmed": 2,
+        "net": 0,
+        "low": -4.0,
+        "high": 4.0
+      },
+      {
+        "control": "two",
+        "stage": "initial",
+        "n": 651,
+        "fixed": 4,
+        "harmed": 3,
+        "net": 1,
+        "low": -4.0,
+        "high": 6.0
+      },
+      {
+        "control": "two",
+        "stage": "gray",
+        "n": 605,
+        "fixed": 3,
+        "harmed": 4,
+        "net": -1.0,
+        "low": -6.0,
+        "high": 4.0
+      },
+      {
+        "control": "two",
+        "stage": "extra",
+        "n": 604,
+        "fixed": 1,
+        "harmed": 2,
+        "net": -1.0,
+        "low": -5.0,
+        "high": 2.0
+      }
+    ],
+    "uncertainty": [
+      {
+        "control": "baseline",
+        "auc_diff": 0.006570612346292415,
+        "auc_lo": 0.0003377764191090872,
+        "auc_hi": 0.013169058948616327,
+        "brier_diff": -0.00034152782533865663,
+        "brier_lo": -0.0020159196413745794,
+        "brier_hi": 0.001307996286066185
+      },
+      {
+        "control": "C",
+        "auc_diff": 0.0012793441808471862,
+        "auc_lo": -0.0033015873336976614,
+        "auc_hi": 0.005893623029484349,
+        "brier_diff": -0.00033545121434668456,
+        "brier_lo": -0.0010538270242427292,
+        "brier_hi": 0.00036176092593074037
+      },
+      {
+        "control": "two",
+        "auc_diff": -0.0002856787976648345,
+        "auc_lo": -0.004906803430392096,
+        "auc_hi": 0.004178489493015295,
+        "brier_diff": 0.0002838454183560326,
+        "brier_lo": -0.00047482935345494453,
+        "brier_hi": 0.001048958401425361
+      }
+    ],
+    "coverage": [
+      {
+        "card": "G01",
+        "E_count": 362
+      },
+      {
+        "card": "G02",
+        "E_count": 72
+      },
+      {
+        "card": "G03",
+        "E_count": 106
+      },
+      {
+        "card": "G04",
+        "E_count": 207
+      },
+      {
+        "card": "G05",
+        "E_count": 58
+      },
+      {
+        "card": "G06",
+        "E_count": 8
+      },
+      {
+        "card": "G07",
+        "E_count": 13
+      },
+      {
+        "card": "G08",
+        "E_count": 178
+      },
+      {
+        "card": "G09",
+        "E_count": 17
+      },
+      {
+        "card": "G10",
+        "E_count": 29
+      },
+      {
+        "card": "G11",
+        "E_count": 2
+      },
+      {
+        "card": "G12",
+        "E_count": 12
+      },
+      {
+        "card": "G13",
+        "E_count": 3
+      },
+      {
+        "card": "G14",
+        "E_count": 126
+      },
+      {
+        "card": "G16",
+        "E_count": 17
+      },
+      {
+        "card": "G17",
+        "E_count": 16
+      },
+      {
+        "card": "G18",
+        "E_count": 76
+      }
+    ],
+    "commit": "68de5f87d2970158fc1cc9b1b44f6aafa40ffcaa",
+    "note": "同环境四臂汇总。arm C 指纯五图，与修复重放组 C 不同。paired 的方向为 M2 相对 control，extra 为灰区加跨界。",
+    "C_vs_baseline_paired": null,
+    "two_vs_baseline_paired": null,
+    "missing_pair_reason": "paired.csv 只提供 M2 相对各对照的配对结果，未提供其余两臂相对 baseline 的逐例配对。",
+    "card_hits": {
+      "G01": 362,
+      "G02": 72,
+      "G03": 106,
+      "G04": 207,
+      "G05": 58,
+      "G06": 8,
+      "G07": 13,
+      "G08": 178,
+      "G09": 17,
+      "G10": 29,
+      "G11": 2,
+      "G12": 12,
+      "G13": 3,
+      "G14": 126,
+      "G15": 0,
+      "G16": 17,
+      "G17": 16,
+      "G18": 76
+    },
+    "card_summary": {
+      "hit": 17,
+      "total": 18,
+      "selections": 1302,
+      "unhit": [
+        "G15"
+      ]
+    }
+  },
+  "weight_ablation": {
+    "weights": {
+      "cv1": {
+        "rebuilt": [
+          0.5,
+          0.45,
+          0.55
+        ],
+        "sealed": [
+          0.5,
+          0.45,
+          0.55
+        ]
+      },
+      "cv2": {
+        "rebuilt": [
+          0.5,
+          0.45,
+          0.55
+        ],
+        "sealed": [
+          0.5,
+          0.45,
+          0.55
+        ]
+      },
+      "cv3": {
+        "rebuilt": [
+          0.5,
+          0.45,
+          0.55
+        ],
+        "sealed": [
+          0.45,
+          0.5,
+          0.55
+        ]
+      },
+      "cv4": {
+        "rebuilt": [
+          0.5,
+          0.55,
+          0.45
+        ],
+        "sealed": [
+          0.5,
+          0.55,
+          0.45
+        ]
+      },
+      "cv5": {
+        "rebuilt": [
+          0.5,
+          0.55,
+          0.45
+        ],
+        "sealed": [
+          0.5,
+          0.55,
+          0.45
+        ]
+      }
+    },
+    "arms": {
+      "rebuilt": {
+        "correct": 490,
+        "fn": 86,
+        "fp": 75,
+        "auc": 0.7404049186436468,
+        "ap": 0.5168961755729332,
+        "brier": 0.16007091881318752,
+        "gray": 122
+      },
+      "old_weights": {
+        "correct": 490,
+        "fn": 86,
+        "fp": 75,
+        "auc": 0.7402682896534593,
+        "ap": 0.5171283539551087,
+        "brier": 0.16012412326876735,
+        "gray": 122
+      },
+      "old_weights_and_C": {
+        "correct": 491,
+        "fn": 85,
+        "fp": 75,
+        "auc": 0.7400198733076636,
+        "ap": 0.5169295664448368,
+        "brier": 0.15941915423315808,
+        "gray": 116
+      }
+    },
+    "paired": {
+      "rebuilt": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean_shift_pp": 0.0
+      },
+      "old_weights": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean_shift_pp": 0.049415261357182466
+      },
+      "old_weights_and_C": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "interval": [
+          0.0,
+          3.0
+        ],
+        "mean_shift_pp": 1.604943969717006
+      }
+    }
+  },
+  "sha256": {
+    "SkinGuard_M2_68de5f87/experiments/m2/results/initial.csv": "98a26bddfbc19e3fbeb05b3be5a3146ef22db5a05a81ac8a68f6cc1c21c8da0f",
+    "SkinGuard_M2_68de5f87/experiments/m2/results/routes.csv": "0af91995525ef3d151c96e05995dbce06fc95934e1189de41bb6464ab490d496",
+    "SkinGuard_M2_68de5f87/experiments/m2/results/paired.csv": "05cfa2ae8628e43751e2ab2d15fba4d4a54a042aa5db5fff3134a9ece44326f5",
+    "SkinGuard_M2_68de5f87/experiments/m2/results/uncertainty.csv": "8c7aeb9aa867768a0dd2b775fd86f5db8543c77e1d0fc01e13e16b982a549b02",
+    "SkinGuard_M2_68de5f87/experiments/m2/results/coverage.csv": "00653c68ada4653163a6ff44ff7b42a4fa239f068d86b1694e542fa03fa39aa9",
+    "project/src/knowledge_lab_20261217/contrasts.psv": "0a0b932d21156212d92940287dac580982b5cd401bb09fef72dca79703ebe234",
+    "SkinGuard_M2_68de5f87/experiments/m2/weight_ablation_results.json": "3effa51b0ca38ea3d6617358685446fa50e1ec90b535067de5462b4c51cf905d"
+  },
+  "C": {
+    "paired_replay_results": null,
+    "missing": [
+      "calibrated.csv",
+      "inputs.json",
+      "manifest.json",
+      "numeric.csv",
+      "SHA256SUMS"
+    ],
+    "reason": "期末项目及 final 下未找到原运行机 M2 配套回执，未执行 paired_replay.py，无法确认修复后的逐例变化。"
+  }
+}

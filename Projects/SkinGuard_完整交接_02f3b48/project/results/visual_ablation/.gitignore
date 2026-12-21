@@ -1,7 +1,0 @@
-visual_base/oof.csv
-visual_base/fold_locks.csv
-joint/scan_ready.csv
-joint/*_fine.csv.gz
-joint/*_fine_qualified_segments.csv.gz
-joint/*_coarse_qualified.csv
-joint/regions.csv
