@@ -1,0 +1,10 @@
+control,stage,n,fixed,harmed,net,low,high
+baseline,initial,651,12,3,9,2.0,17.0
+baseline,gray,606,6,3,3,-3.0,9.0
+baseline,extra,605,4,2,2,-3.0,7.0
+C,initial,651,5,4,1,-5.0,7.0
+C,gray,606,4,3,1,-4.0,6.0
+C,extra,605,2,2,0,-4.0,4.0
+two,initial,651,4,3,1,-4.0,6.0
+two,gray,605,3,4,-1,-6.0,4.0
+two,extra,604,1,2,-1,-5.0,2.0

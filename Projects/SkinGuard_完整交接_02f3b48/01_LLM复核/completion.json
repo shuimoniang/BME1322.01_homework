@@ -1,0 +1,32 @@
+{
+  "model_requested": "Qwen-3.8",
+  "model_returned": "qwen-instruct",
+  "roles": {
+    "C": 400,
+    "D": 400,
+    "E": 651
+  },
+  "input_rows": 1451,
+  "unique_forward": 1207,
+  "unique_reverse": 200,
+  "valid": 1407,
+  "missing": 0,
+  "cached_outside_protocol": 115,
+  "reused_pilot": 78,
+  "new_successful_in_protocol": 1329,
+  "all_logged_attempts": 1417,
+  "all_logged_errors": {
+    "429": 11,
+    "0": 4
+  },
+  "errors_unresolved": 0,
+  "seed": 20261222,
+  "agreement": 185,
+  "forward_only": 9,
+  "reverse_only": 6,
+  "locks": 40,
+  "verified_arms": 8,
+  "kb_sha256": "c5a6b62c8b7c90e17f92380d17c52b6fea615f60904c30b39d94533989a307d3",
+  "locked_sha256": "92d237f6953d5de0fdaed30b5e4449c870433a77f7cfeff603d04920d5f1d912",
+  "scores_sha256": "f5fb7591f1232ffe0c7674bd50dc8278adc496e09fef4e2a4ce332add139472f"
+}

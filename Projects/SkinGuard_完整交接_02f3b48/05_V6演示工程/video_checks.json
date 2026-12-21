@@ -1,0 +1,16 @@
+{
+  "sha256": "7d59e2daa24a774bbb26ca0caa50d5d3cee3ad37d922f8f44c2fbbc1c2b4ff84",
+  "bytes": 49240416,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 25,
+  "total_seconds": 178.56,
+  "continuous_live_seconds": 124.24,
+  "cues": 33,
+  "sqlite_v1_reports": 3,
+  "sqlite_v2_reports": 1,
+  "sqlite_trace_rows": 27,
+  "errors": []
+}

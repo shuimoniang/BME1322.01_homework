@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><title>SkinGuard · V6 复核工作台</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/desk.css">
+</head>
+<body>
+<header><svg width="39" height="43" viewBox="0 0 40 44" fill="none" aria-hidden="true"><path d="M20 2 37 8v12c0 10-7 17-17 22C10 37 3 30 3 20V8Z" fill="#62e9ca" fill-opacity=".13" stroke="#66ebc9" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 15v-2h4m8 0h4v3m0 8v3h-4m-8 0h-4v-3" stroke="#8cf3dd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="4.5" fill="#62e9ca"/></svg><strong>Skin<em>Guard</em></strong><span class="divider"></span>V6 显式调权与证据融合工作台<span id="tag">DDI　/　第 4 外折</span>
+<div class="tools"><span class="pulse"></span><span id="online">本地服务已就绪</span><span id="viewmode" class="badge">实图模式</span></div></header>
+<nav aria-label="病例队列"><b>演示队列</b><div id="choices"></div><span id="progress">等待选择病例</span><span id="mode">自动执行</span></nav>
+<main>
+<section class="images">
+<div class="pair">
+  <article><h2>待检病例 <span id="targetid">未选择</span></h2><div id="target" class="frame"><div class="placeholder"><div class="iris"></div>选择左侧病例开始自动分析</div></div></article>
+  <article><h2>相似参照 <span id="refno">2 良 2 恶</span></h2><div id="refs"></div><div id="checklist" hidden></div></article>
+</div>
+<div id="bottom"></div>
+</section>
+<section class="results">
+  <div class="stephead"><span id="stepno">00</span><span id="step">工作流就绪</span><span id="status">本地核验</span></div>
+  <div id="log"></div>
+</section>
+</main>
+<div id="error" hidden></div>
+<script src="/desk.js"></script>
+</body></html>

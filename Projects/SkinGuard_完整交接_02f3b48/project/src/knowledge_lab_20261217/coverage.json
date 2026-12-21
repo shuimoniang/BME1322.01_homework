@@ -1,0 +1,46 @@
+{
+  "version": "sg-derm-20261217.1",
+  "conditions": 78,
+  "comparisons": 18,
+  "sources": 93,
+  "scope": {
+    "病种": 58,
+    "亚型": 9,
+    "宽泛标签": 11
+  },
+  "hashes": {
+    "conditions.psv": "95184f379eb1a73c8a725c9fdc26d72e62b53d85c26bcb466afd3b053f7c59dc",
+    "contrasts.psv": "0a0b932d21156212d92940287dac580982b5cd401bb09fef72dca79703ebe234",
+    "sources.json": "adaf226d764d3f9b12cb38948746930298abafe6296c2758f338fc96d8204025"
+  },
+  "source_mix": {
+    "美国国家癌症研究所 NCI": 1,
+    "DermNet": 70,
+    "美国皮肤病学会 AAD": 4,
+    "PubMed 论文摘要": 3,
+    "PubMed Central 收录论文": 10,
+    "Cleveland Clinic": 2,
+    "NCBI Bookshelf · StatPearls": 3
+  },
+  "observed": {
+    "cohort_rows": 651,
+    "terms": 78,
+    "old_mapped_terms": 26,
+    "old_label_rows": 544,
+    "new_mapped_terms": 78,
+    "appearances": 2604,
+    "old_mapped_refs": 2301,
+    "new_mapped_refs": 2604,
+    "old_all_four": 396,
+    "unique_ref_terms": 67,
+    "heldout_invariance_checks": 651,
+    "invalid_input_tests": 5,
+    "pad_all_terms": 6,
+    "pad_bank_terms": 5,
+    "pad_bank_n": 1240,
+    "pad_bank_mapped": 1240,
+    "returned": 651,
+    "with_comparison": 651,
+    "empty": 0
+  }
+}

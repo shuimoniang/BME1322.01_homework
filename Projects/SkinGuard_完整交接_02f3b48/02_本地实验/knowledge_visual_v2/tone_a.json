@@ -1,0 +1,12 @@
+[
+  {"name":"特应性皮炎（湿疹）","note":"浅肤色可见红色皮疹；较深肤色可呈深棕、紫色或灰色区域，小而粗糙的丘疹也更常见。","url":"https://www.aad.org/public/diseases/eczema/types/atopic-dermatitis/symptoms"},
+  {"name":"痤疮","note":"较深肤色的痤疮红斑可能不易辨认，炎症后色素沉着斑更常见。","url":"https://dermnetnz.org/topics/acne-vulgaris"},
+  {"name":"斑块型银屑病","note":"浅肤色斑块可呈粉红色；较深肤色可呈棕、紫或灰色，伴鳞屑。","url":"https://dermnetnz.org/topics/chronic-plaque-psoriasis"},
+  {"name":"白癜风","note":"各肤色的白斑分布及特征相似；相较部分浅肤色，白斑在较深肤色上通常更显眼。","url":"https://dermnetnz.org/topics/vitiligo"},
+  {"name":"玫瑰痤疮","note":"面部颜色在浅肤色可呈红色，在较深肤色可呈棕色或紫色；丘疹和脓疱在各种肤色上均可见。","url":"https://www.aad.org/public/diseases/rosacea/what-is/symptoms"},
+  {"name":"花斑癣","note":"斑片可呈铜棕色、粉色或比周围皮肤浅；浅色斑片在较深肤色可能更常见，可有细鳞屑。","url":"https://dermnetnz.org/topics/pityriasis-versicolor"},
+  {"name":"体癣（皮肤癣菌病）","note":"较深肤色的鳞屑斑片可呈粉棕色、紫色或灰色；浅肤色常呈粉红或红色。","url":"https://dermatology.mhmedical.com/content.aspx?bookid=3330&sectionid=278223243"},
+  {"name":"瘢痕疙瘩","note":"较深肤色的人群中更常见；其病灶可较少呈粉色，色素更明显。","url":"https://dermnetnz.org/topics/keloid-and-hypertrophic-scar"},
+  {"name":"炎症后色素沉着","note":"可发生于任何肤色，较深肤色更常见，颜色通常更深；真皮色素可呈灰紫棕色。","url":"https://dermnetnz.org/topics/postinflammatory-hyperpigmentation"},
+  {"name":"脂溢性皮炎","note":"较深肤色可出现带鳞屑的色素减退斑或斑片，亦可呈弧形或花瓣样。","url":"https://dermnetnz.org/topics/seborrhoeic-dermatitis"}
+]

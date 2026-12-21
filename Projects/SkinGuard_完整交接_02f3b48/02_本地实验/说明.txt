@@ -1,0 +1,11 @@
+本地实验补充包
+基准：github_worktree 的 02f3b48，按文件 SHA-256 比对。清单列出未发现相同内容的文件；不代表路径一定未上传。
+排除文件及原因：
+M2_pair_review.zip：归档、图片或可能含逐例信息
+Q_preview.png：归档、图片或可能含逐例信息
+Q_review.zip：归档、图片或可能含逐例信息
+SkinGuard_visual_private_60_651.zip：归档、图片或可能含逐例信息
+visual_base/oof.csv：归档、图片或可能含逐例信息
+visual_base/selection_trace.csv.gz：已上传相同内容: project/results/visual_ablation/visual_base/selection_trace.csv.gz
+
+已排除 github_stage、github_worktree、交接目录和 visuals。三份采集代码中的图片目录改由 SKINGUARD_DDI_IMAGES 环境变量指定；部分脚本依赖未包含的私有数据；汇总结果不能替代原始数据复现。

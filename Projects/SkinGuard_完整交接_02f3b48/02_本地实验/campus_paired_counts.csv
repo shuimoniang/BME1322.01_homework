@@ -1,0 +1,11 @@
+skin_tone,malignant,single,five,count
+12,False,benign,undecided,2
+12,True,benign,benign,1
+12,True,malignant,malignant,1
+34,False,benign,benign,2
+34,True,benign,undecided,1
+34,True,malignant,malignant,1
+56,False,benign,undecided,1
+56,False,undecided,malignant,1
+56,True,benign,benign,1
+56,True,benign,undecided,1

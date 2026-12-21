@@ -1,0 +1,13 @@
+﻿method_or_subgroup,scope,n,auroc,captured_k98,sensitivity,specificity,accuracy,tn,fp,fn,tp
+M1 (24D RGB+HSV + LR),DDI_651_5fold,651,0.5987,,0.2590,0.8227,0.6790,399,86,123,43
+M2 (36D Global+Contrast + LR),DDI_651_5fold,651,0.5852,,0.2590,0.8392,0.6912,407,78,123,43
+M3a (36D Handcrafted + RF),DDI_651_5fold,651,0.6048,,0.3133,0.7959,0.6728,386,99,114,52
+M3b (36D Handcrafted + RBF-SVM),DDI_651_5fold,651,0.5849,,0.3133,0.7711,0.6544,374,111,114,52
+ResNet50 (Tool Initial),DDI_651_5fold,651,0.7195,27/88,0.4759,0.8371,0.7450,406,79,87,79
+ViT-B/16 (Tool Initial),DDI_651_5fold,651,0.7350,28/88,0.4398,0.8722,0.7619,423,62,93,73
+SkinGuard (Initial Full Cohort),DDI_651_5fold,651,0.7437,33/88,0.4880,0.8454,0.7542,410,75,85,81
+SkinGuard Direct High-Confidence,Subgroup,535,,,,,0.7944,400,28,82,25
+SkinGuard Low-Confidence Pool (Initial),Subgroup,116,,,,,0.6897,,,,
+SkinGuard Loop Converged Exit,Subgroup,74,,,,,0.7568,7,31,2,34
+SkinGuard Handoff to Clinician (v2),Subgroup,42,,,,,0.5714,3,16,1,22
+SkinGuard Automatic Closure Total,AutoClosed_609,609,,,,,0.7898,,,,
