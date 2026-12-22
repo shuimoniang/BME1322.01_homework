@@ -1,0 +1,4 @@
+group,malignant,resnet_platt,vit_platt,auc_fixed,entered1,gained1,lost1,after1,entered2,gained2,lost2,after2
+12,44,22,24,27,16,3,3,27,4,2,1,28
+34,70,31,30,34,29,7,4,37,3,2,0,39
+56,46,23,18,22,19,2,2,22,3,1,0,23

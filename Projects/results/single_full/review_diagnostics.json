@@ -1,0 +1,26 @@
+{
+  "auc_pairs_by_number_reviewed": {
+    "neither": {
+      "n": 30240,
+      "initial": 24366.0,
+      "final": 24366.0
+    },
+    "one": {
+      "n": 38370,
+      "initial": 30069.0,
+      "final": 28191.0
+    },
+    "both": {
+      "n": 11900,
+      "initial": 7147.0,
+      "final": 8075.0
+    }
+  },
+  "initial_fp_only_in_full": {
+    "n": 31,
+    "entered": 27,
+    "handed_off": 2,
+    "corrected_auto": 20,
+    "persistent_auto": 9
+  }
+}

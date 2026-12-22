@@ -1,25 +1,21 @@
-# 数据说明与获取方式
+# 数据说明
 
-本仓库遵循课程隐私与数据安全规范，**不随代码提交任何原始临床图像、患者级元数据表、模型缓存或请求账本**。复现实验需在本地从官方公开渠道获取原始数据集，并以只读方式挂载。
+本项目不提供原始临床图像、患者级元数据表或模型权重。访问数据需遵循各来源的使用条件。
 
-## 1. 核心评测数据集：Stanford DDI
+## DDI
 
-- **数据来源**：Daneshjou R 等发表于 *Science Advances*（2022;8(32):eabq6147）的 Diverse Dermatology Images（DDI）活检确诊临床皮肤影像数据集。
-- **获取与许可**：通过 Stanford AIMI 官方门户（[https://ddi-dataset.github.io/](https://ddi-dataset.github.io/)）注册并签署非商业学术研究协议后下载，目录应包含 `ddi_metadata.csv` 与图像目录（本地以环境变量 `SKINGUARD_DDI_ROOT` 只读挂载）。
-- **清洗与切分口径**：
-  - 原始 656 张图像中剔除 5 例重复或标注冲突样本（编号 `291`、`292`、`293`、`297`、`546`），最终保留 **651 例**（病理确诊恶性 **166 例**、良性 **485 例**）。
-  - 覆盖 Fitzpatrick 肤色分型（FST I–II、III–IV、V–VI），但在系统推理阶段**严禁读取真实肤色标签**，仅使用外围皮肤颜色指标 `ITA°` 与折内特征估计肤色概率。
-  - 按良恶性与肤色分层（随机种子 `42`）划分外部五折，每折内严格执行 **F/C/D/E 四集物理隔离**：封存 `130–131` 例为盲态测试集 **E**，切出 `80` 例为阈值验证集 **D** 与 `80` 例为校准集 **C**，余 `360–361` 例构成训练基座 **F**。
+[Stanford Diverse Dermatology Images](https://ddi-dataset.github.io/) 为病理确诊的多肤色临床照片数据集，使用前按其研究使用协议申请。原始 656 张中排除编号 291、292、293、297、546，保留 651 张：恶性 166、良性 485。按良恶性和肤色分层划分五折，种子为 42；每折区分训练 F、校准 C、开发 D 与评估 E，具体规则见 `src/skinguard/phase11_data.py`。推理时使用由图像估计的肤色信息，训练阶段使用标注肤色分层和平衡样本权重，评估阶段用它统计分组表现。
 
-## 2. 闭环外部扩展数据集：PAD-UFES-20
+来源：DANESHJOU R, et al. *Science Advances*, 2022, 8(32): eabq6147. [DOI](https://doi.org/10.1126/sciadv.abq6147)。
 
-- **数据来源**：Pacheco AGC 等发表于 *Data in Brief*（2020;32:106221）的智能手机采集皮肤病灶临床影像数据集（PAD-UFES-20 v1）。
-- **获取与许可**：公开获取于 Mendeley Data（DOI: [10.17632/zr7vgbcyr2.1](https://data.mendeley.com/datasets/zr7vgbcyr2/1)），采用 **CC BY 4.0** 许可协议。
-- **标签映射与防泄漏处理**：
-  - 原始 2,298 张临床照片均可解码；标签映射为 `BCC / SCC / MEL → 恶性`，`ACK / NEV / SEK → 良性`。
-  - 核查发现原始 1,641 个 `lesion_id` 中有 **250 个存在跨患者复用**，系统改用 `(patient_id, lesion_id)` 组合标识病例（共 1,891 个独立病例），并通过像素哈希与差分哈希将关联样本强制划入同一侧。
-  - 在本系统闭环复核中，仅在第 3 轮（前两轮均落入 35%–65% 低置信区间时）以只读外部检索库形式接入，用于扩充中央区对照视野（1,240 张参照），不参与 DDI 五折底座训练。
+## PAD-UFES-20
 
-## 3. 本地派生形态资料库
+[PAD-UFES-20](https://data.mendeley.com/datasets/zr7vgbcyr2/1) 提供手机采集的临床照片，数据集页面列出 CC BY 4.0 许可。第二次补查使用其中 BCC、SCC、MEL、NEV、SEK 五类，按患者和病灶联合去重，每个病灶取一张，共 1,240 张；它是外部参照库，不参与 DDI 五折底座训练。
 
-- 位于 `src/knowledge_lab_20261217/`（`conditions.psv`、`contrasts.psv`、`sources.json`），仅包含脱敏后的皮肤镜及临床外观鉴别要点与来源索引，不含任何患者图像或病例级记录。
+来源：PACHECO A G C, et al. *Data in Brief*, 2020, 32: 106221. [DOI](https://doi.org/10.1016/j.dib.2020.106221)。
+
+## 医学知识库
+
+[病种索引](src/knowledge_lab_20261217/conditions.psv)将训练参照中的 78 个标签映射为中文名称。工作台的 18 个对照主题用于浏览。全量图文实验从[扩展库](results/single_full/knowledge.json)的 41 张性状卡中选择与四张参照病种相关的两张，附上匹配的病种卡及可用的肤色说明。只发送目标照片和文字，不发送目标病名、真实肤色或参照照片。
+
+[取卡与核验代码](results/visual_ablation/figures/audit_cards.py)按记录重建卡文并核对回执。[使用明细](results/single_full/card_usage.csv)列出三类资料在校准、开发及评估集的引用次数，含零命中项。来源见[本地登记](results/single_full/sources.json)。
