@@ -2,6 +2,12 @@
 
 SkinGuard 由戴梦瑶和姚侍成为 BME1322 人工智能课程开发。系统按确定性规则组织初评、补查和人工交接。
 
+## 三分钟演示
+
+下载[工作台 HTML](src/workbench/index.html)（GitHub 文件页点击 **Download raw file**），用 Chrome 或 Edge 打开。按照[演示讲稿和答辩提示](video_script.md)操作。公开版提供三例数值演示和全队列汇总，不含病例照片或原始模型回执。
+
+按数字 **1、2、3** 选择直接结案、补查改判、转交医生三条路径。按 **空格** 逐步展示，按 **F** 完成初评。工作台读取已保存的实验输出，在浏览器中计算三路分数、映射和分流。补查调用已保存的当轮结果。签核记录仅存于当前浏览器，演示无需联网。
+
 ## 文件
 
 - [proposal.md](proposal.md)：立项方案；其中架构图是立项阶段方案。
@@ -9,12 +15,14 @@ SkinGuard 由戴梦瑶和姚侍成为 BME1322 人工智能课程开发。系统�
 - [data.md](data.md)：数据来源、使用条件及知识卡取用规则。
 - [ai-usage.md](ai-usage.md)：AI 使用及核查纠错记录。
 - `figures/` 和 `results/`：报告图表、汇总结果及部分分析脚本。
-  [离线工作台](src/film6/interactive6.html)仍引用 `figures/fig4_case_trajectories.png`，报告图 4 采用[肤色分组校准图](figures/fig4_faircal_groups.png)。
+  `src/film6/` 为旧版演示程序，使用早期病例与参数；最终实验结果以报告和 `results/single_full/` 为准。
 - `src/`：系统代码、知识库、脚本、依赖和测试。
 
 ## 环境与复现
 
-在 `project/` 下安装依赖：
+测试及绘图耗时取决于计算机配置。仓库未提供完整重放的可核验耗时，运行前请确认本地缓存与依赖齐全。
+
+在 `project/` 下使用 Python 3.10 安装依赖。下列命令安装实验与测试环境；完整重放还需要授权数据、模型权重和未公开缓存：
 
 ```powershell
 pip install -r src/requirements.txt
@@ -27,7 +35,7 @@ pytest src/tests -q --basetemp=.runtime\pytest_tmp
 
 访问 DDI 和 PAD-UFES-20 的方式见 [data.md](data.md)。原始病例图像及模型权重不在本项目目录中。
 
-[工作台服务](src/film6/station6.py)演示初评、补查和签核，依赖本地封存的模型特征、判读回执及影像。工作台的演示快照与报告的三模块离线评估分开保存，报告数值以五折汇总为准。安装依赖后可单独重绘报告图表，无需访问病例照片。
+[旧版工作台服务](src/film6/station6.py)依赖原运行环境中的模型特征、判读回执及影像，仓库中的代码和缓存不足以单独启动该服务。最终实验结果以报告和五折汇总为准。以下命令重绘已提供汇总数据对应的报告图表，无需访问病例照片。命令会覆盖对应图表，建议先备份。
 
 ```powershell
 python -B src/film6/plot_report_figures.py
