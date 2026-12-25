@@ -1,23 +1,212 @@
 {
-  "scope": "??????????????????????",
-  "unit_tests_passed": 9,
-  "smoke_complete": true,
-  "inference_contract": {
-    "cnn_s0.metrics": {
-      "repeat_csv_identical": true,
-      "batch_max_abs_delta": 2.9802322387695312e-08,
-      "row_sum_max_error": 2.384185791015625e-07
+  "verified_runs": 22,
+  "csv_files": 18,
+  "passed_budget": 22,
+  "passed_reference": 5,
+  "runs": {
+    "cnn_s0": {
+      "seconds": 382.2918575999938,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 35,
+      "contract": {
+        "repeat_csv_identical": true,
+        "batch_max_abs_delta": 0.0,
+        "row_sum_max_error": 2.384185791015625e-07
+      },
+      "acc_delta": 0.00746733167082303,
+      "macro_f1_delta": 0.007369544136235029,
+      "reference_pass": true
     },
-    "mlp_s0.metrics": {
-      "repeat_csv_identical": true,
-      "batch_max_abs_delta": 4.470348358154297e-08,
-      "row_sum_max_error": 2.384185791015625e-07
+    "cnn_s1": {
+      "seconds": 378.4303280999884,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 34,
+      "contract": {
+        "repeat_csv_identical": true,
+        "batch_max_abs_delta": 0.0,
+        "row_sum_max_error": 2.384185791015625e-07
+      },
+      "acc_delta": 0.004942394014962548,
+      "macro_f1_delta": -0.009121777547653642,
+      "reference_pass": true
     },
-    "vit_s0.metrics": {
-      "repeat_csv_identical": true,
-      "batch_max_abs_delta": 4.470348358154297e-08,
-      "row_sum_max_error": 2.384185791015625e-07
+    "cnn_s2": {
+      "seconds": 383.5929204999993,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 39,
+      "contract": {
+        "repeat_csv_identical": true,
+        "batch_max_abs_delta": 0.0,
+        "row_sum_max_error": 2.384185791015625e-07
+      },
+      "acc_delta": -0.005442643391521118,
+      "macro_f1_delta": -0.013075711893999142,
+      "reference_pass": true
+    },
+    "vit_s0": {
+      "seconds": 275.0722400000086,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 33,
+      "contract": {
+        "repeat_csv_identical": true,
+        "batch_max_abs_delta": 1.7881393432617188e-07,
+        "row_sum_max_error": 2.384185791015625e-07
+      },
+      "acc_delta": 0.003959850374064877,
+      "macro_f1_delta": 0.02576889407485128,
+      "reference_pass": false
+    },
+    "vit_s1": {
+      "seconds": 275.0987671000039,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 36,
+      "contract": {
+        "repeat_csv_identical": true,
+        "batch_max_abs_delta": 1.1920928955078125e-07,
+        "row_sum_max_error": 2.384185791015625e-07
+      },
+      "acc_delta": -0.005531421446384077,
+      "macro_f1_delta": 0.005477703949531287,
+      "reference_pass": true
+    },
+    "vit_s2": {
+      "seconds": 278.9299125999969,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 32,
+      "contract": {
+        "repeat_csv_identical": true,
+        "batch_max_abs_delta": 1.1920928955078125e-07,
+        "row_sum_max_error": 2.384185791015625e-07
+      },
+      "acc_delta": -0.007937655860349113,
+      "macro_f1_delta": -0.015457101804729256,
+      "reference_pass": false
+    },
+    "mlp_s0": {
+      "seconds": 59.34683419999783,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 35,
+      "contract": {
+        "repeat_csv_identical": true,
+        "batch_max_abs_delta": 0.0,
+        "row_sum_max_error": 2.384185791015625e-07
+      },
+      "acc_delta": 0.004015960099750582,
+      "macro_f1_delta": 0.01999313977346906,
+      "reference_pass": false
+    },
+    "mlp_s1": {
+      "seconds": 59.24446449999232,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 27,
+      "contract": {
+        "repeat_csv_identical": true,
+        "batch_max_abs_delta": 0.0,
+        "row_sum_max_error": 2.384185791015625e-07
+      },
+      "acc_delta": -0.0029516209476309063,
+      "macro_f1_delta": 0.010221237781843584,
+      "reference_pass": true
+    },
+    "mlp_s2": {
+      "seconds": 59.73714269998891,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 32,
+      "contract": {
+        "repeat_csv_identical": true,
+        "batch_max_abs_delta": 0.0,
+        "row_sum_max_error": 2.384185791015625e-07
+      },
+      "acc_delta": 0.001527182044887776,
+      "macro_f1_delta": -0.017833310700258953,
+      "reference_pass": false
+    },
+    "mlp_n10": {
+      "seconds": 20.07906340000045,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 39
+    },
+    "mlp_n25": {
+      "seconds": 26.259090599996853,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 33
+    },
+    "mlp_n50": {
+      "seconds": 37.16227740001341,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 36
+    },
+    "cnn_n10": {
+      "seconds": 68.06675080000423,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 36
+    },
+    "cnn_n25": {
+      "seconds": 120.67493210000976,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 37
+    },
+    "cnn_n50": {
+      "seconds": 208.94079960000818,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 39
+    },
+    "vit_n10": {
+      "seconds": 49.2143064999982,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 31
+    },
+    "vit_n25": {
+      "seconds": 85.19323749998875,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 30
+    },
+    "vit_n50": {
+      "seconds": 150.68296679999912,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 27
+    },
+    "mlp_wide": {
+      "seconds": 61.062687800003914,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 34
+    },
+    "vit_no_position": {
+      "seconds": 268.3890550000069,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 34
+    },
+    "cnn_border": {
+      "seconds": 387.244761199996,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 36
+    },
+    "cnn_center": {
+      "seconds": 381.70064149999234,
+      "limit": 900,
+      "budget_pass": true,
+      "best_epoch": 37
     }
-  },
-  "formal_experiments_at_verification": "已启动；最终进度以 status.py 和 acceptance.json 为准"
+  }
 }

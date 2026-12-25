@@ -1,0 +1,91 @@
+{
+  "reference": {
+    "epochs": [
+      {
+        "epoch": 1,
+        "train": {
+          "batches": 54,
+          "sha256": "67d8c9b18cb0b8056860de8a6c654b3c440f9c3cf3725f37560d0d1cb3ae548d"
+        },
+        "val": {
+          "batches": 4,
+          "sha256": "fcf46e8867e43b534d9f3c4fe18dcef264156003dba54ea5a728e9b00d0fdba4"
+        },
+        "rng": "3f027631e6517eb9101ed4668d63fb10da108532f2b38188161d06e024b2c353"
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "batches": 54,
+          "sha256": "c0900079e21c3e8598453c09a0a5bd089be9dd20b857efe19e0dcba57a03758f"
+        },
+        "val": {
+          "batches": 4,
+          "sha256": "fcf46e8867e43b534d9f3c4fe18dcef264156003dba54ea5a728e9b00d0fdba4"
+        },
+        "rng": "7be7a4f6713460089917f4b080000150f263bdf7ccc47fa660fd7eed81d59962"
+      },
+      {
+        "epoch": 3,
+        "train": {
+          "batches": 54,
+          "sha256": "a0f94b5a8498ef0d55df22a9cb2665ac870bf30fe9dfb6bc01e6c7fc19759317"
+        },
+        "val": {
+          "batches": 4,
+          "sha256": "fcf46e8867e43b534d9f3c4fe18dcef264156003dba54ea5a728e9b00d0fdba4"
+        },
+        "rng": "89a557d4c3822b664a2e6c071c3410185288e7ccb25acc99cdc74b61be72a769"
+      }
+    ],
+    "test": {
+      "batches": 8,
+      "sha256": "fad963b02a1e0677c0151d322c500b40d781ed9adadf375002422901834394c1"
+    }
+  },
+  "optimized": {
+    "epochs": [
+      {
+        "epoch": 1,
+        "train": {
+          "batches": 54,
+          "sha256": "67d8c9b18cb0b8056860de8a6c654b3c440f9c3cf3725f37560d0d1cb3ae548d"
+        },
+        "val": {
+          "batches": 4,
+          "sha256": "fcf46e8867e43b534d9f3c4fe18dcef264156003dba54ea5a728e9b00d0fdba4"
+        },
+        "rng": "3f027631e6517eb9101ed4668d63fb10da108532f2b38188161d06e024b2c353"
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "batches": 54,
+          "sha256": "c0900079e21c3e8598453c09a0a5bd089be9dd20b857efe19e0dcba57a03758f"
+        },
+        "val": {
+          "batches": 4,
+          "sha256": "fcf46e8867e43b534d9f3c4fe18dcef264156003dba54ea5a728e9b00d0fdba4"
+        },
+        "rng": "7be7a4f6713460089917f4b080000150f263bdf7ccc47fa660fd7eed81d59962"
+      },
+      {
+        "epoch": 3,
+        "train": {
+          "batches": 54,
+          "sha256": "a0f94b5a8498ef0d55df22a9cb2665ac870bf30fe9dfb6bc01e6c7fc19759317"
+        },
+        "val": {
+          "batches": 4,
+          "sha256": "fcf46e8867e43b534d9f3c4fe18dcef264156003dba54ea5a728e9b00d0fdba4"
+        },
+        "rng": "89a557d4c3822b664a2e6c071c3410185288e7ccb25acc99cdc74b61be72a769"
+      }
+    ],
+    "test": {
+      "batches": 8,
+      "sha256": "fad963b02a1e0677c0151d322c500b40d781ed9adadf375002422901834394c1"
+    }
+  },
+  "identical": true
+}

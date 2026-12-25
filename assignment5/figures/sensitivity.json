@@ -1,0 +1,83 @@
+{
+  "default_threads": 10,
+  "models": {
+    "mlp": {
+      "own_4": {
+        "first_changed_output": null,
+        "max_logit": 0.0,
+        "delta_loss": 0.0,
+        "grad": 0.0,
+        "weights": 0.0
+      },
+      "reference_8": {
+        "first_changed_output": "net.1",
+        "max_logit": 1.0728836059570312e-06,
+        "delta_loss": 2.384185791015625e-07,
+        "grad": 1.1920928955078125e-07,
+        "weights": 3.5008415579795837e-06
+      },
+      "reference_10": {
+        "first_changed_output": "net.1",
+        "max_logit": 1.043081283569336e-06,
+        "delta_loss": 2.384185791015625e-07,
+        "grad": 1.043081283569336e-07,
+        "weights": 4.11132350564003e-06
+      }
+    },
+    "cnn": {
+      "own_4": {
+        "first_changed_output": null,
+        "max_logit": 0.0,
+        "delta_loss": 0.0,
+        "grad": 0.0,
+        "weights": 0.0
+      },
+      "reference_8": {
+        "first_changed_output": "head",
+        "max_logit": 1.1920928955078125e-07,
+        "delta_loss": 0.0,
+        "grad": 2.942979335784912e-07,
+        "weights": 7.078051567077637e-08
+      },
+      "reference_10": {
+        "first_changed_output": "head",
+        "max_logit": 1.1920928955078125e-07,
+        "delta_loss": 0.0,
+        "grad": 1.993030309677124e-07,
+        "weights": 5.587935447692871e-08
+      },
+      "reference_4_channels_last": {
+        "first_changed_output": "stem.1",
+        "max_logit": 1.0132789611816406e-06,
+        "delta_loss": 0.0,
+        "grad": 0.00010447250679135323,
+        "weights": 1.2325122952461243e-05
+      }
+    },
+    "vit": {
+      "own_4": {
+        "first_changed_output": null,
+        "max_logit": 0.0,
+        "delta_loss": 0.0,
+        "grad": 0.0,
+        "weights": 0.0
+      },
+      "reference_8": {
+        "first_changed_output": "head",
+        "max_logit": 5.960464477539063e-08,
+        "delta_loss": 0.0,
+        "grad": 2.9802322387695312e-08,
+        "weights": 2.793432258840767e-07
+      },
+      "reference_10": {
+        "first_changed_output": "head",
+        "max_logit": 5.960464477539063e-08,
+        "delta_loss": 0.0,
+        "grad": 1.341104507446289e-07,
+        "weights": 2.793432258840767e-07
+      }
+    }
+  },
+  "schedule_max_delta": 3.2526065174565133e-19,
+  "schedule_changed_fp32": 0
+}

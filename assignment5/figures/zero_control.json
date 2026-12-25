@@ -1,0 +1,21 @@
+{
+  "target": 5,
+  "zeros": {
+    "std": 0.006518214475363493,
+    "span": 0.02639331854879856,
+    "analytic_error": 1.1175870895385742e-08,
+    "relu_max_error": 0.0,
+    "gap_logit_conservation_error": 0.0,
+    "raw_min": 0.028150899335741997,
+    "raw_max": 0.05454421788454056
+  },
+  "replicate": {
+    "std": 3.76389541756339e-09,
+    "span": 0.0,
+    "analytic_error": 0.0,
+    "relu_max_error": 0.0,
+    "gap_logit_conservation_error": 1.1920928955078125e-07,
+    "raw_min": 0.036284759640693665,
+    "raw_max": 0.036284759640693665
+  }
+}

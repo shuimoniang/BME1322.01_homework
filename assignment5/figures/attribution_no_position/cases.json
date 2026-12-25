@@ -7,7 +7,7 @@
       "group": "paired",
       "truth": 6,
       "pred": 6,
-      "confidence": 0.91291344165802,
+      "confidence": 0.9183174967765808,
       "figure": "paired_0797.png",
       "grid": "paired_0797_7x7.npy",
       "checks": {
@@ -15,23 +15,23 @@
       }
     },
     {
-      "index": 449,
+      "index": 757,
       "group": "paired",
       "truth": 6,
       "pred": 6,
-      "confidence": 0.9059163928031921,
-      "figure": "paired_0449.png",
-      "grid": "paired_0449_7x7.npy",
+      "confidence": 0.91578209400177,
+      "figure": "paired_0757.png",
+      "grid": "paired_0757_7x7.npy",
       "checks": {
-        "attention_forward_max_delta": 1.4901161193847656e-08
+        "attention_forward_max_delta": 5.587935447692871e-09
       }
     },
     {
       "index": 1529,
       "group": "paired",
       "truth": 5,
-      "pred": 1,
-      "confidence": 0.3866027295589447,
+      "pred": 5,
+      "confidence": 0.29703864455223083,
       "figure": "paired_1529.png",
       "grid": "paired_1529_7x7.npy",
       "checks": {
@@ -39,15 +39,15 @@
       }
     },
     {
-      "index": 1663,
+      "index": 1232,
       "group": "paired",
-      "truth": 4,
-      "pred": 1,
-      "confidence": 0.2559124231338501,
-      "figure": "paired_1663.png",
-      "grid": "paired_1663_7x7.npy",
+      "truth": 0,
+      "pred": 5,
+      "confidence": 0.4678401052951813,
+      "figure": "paired_1232.png",
+      "grid": "paired_1232_7x7.npy",
       "checks": {
-        "attention_forward_max_delta": 8.940696716308594e-08
+        "attention_forward_max_delta": 4.76837158203125e-07
       }
     },
     {
@@ -55,23 +55,23 @@
       "group": "paired",
       "truth": 3,
       "pred": 5,
-      "confidence": 0.8810918927192688,
+      "confidence": 0.8858587145805359,
       "figure": "paired_0895.png",
       "grid": "paired_0895_7x7.npy",
       "checks": {
-        "attention_forward_max_delta": 1.862645149230957e-08
+        "attention_forward_max_delta": 6.51925802230835e-09
       }
     },
     {
-      "index": 1629,
+      "index": 1711,
       "group": "paired",
       "truth": 2,
       "pred": 5,
-      "confidence": 0.6268013715744019,
-      "figure": "paired_1629.png",
-      "grid": "paired_1629_7x7.npy",
+      "confidence": 0.8226459622383118,
+      "figure": "paired_1711.png",
+      "grid": "paired_1711_7x7.npy",
       "checks": {
-        "attention_forward_max_delta": 1.1920928955078125e-07
+        "attention_forward_max_delta": 1.4901161193847656e-08
       }
     }
   ]

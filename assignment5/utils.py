@@ -87,7 +87,7 @@ def risk_curve(probs, y):
     order = np.argsort(-probs.max(1), kind='stable')
     risk = np.cumsum(probs.argmax(1)[order] != y[order]) / np.arange(1, len(y) + 1)
     coverage = np.arange(1, len(y) + 1) / len(y)
-    good = coverage[risk <= .1]
+    good = coverage[risk < .1]
     return {'coverage': coverage.tolist(), 'risk': risk.tolist(),
             'max_coverage_risk_10': float(good.max()) if len(good) else 0.,
             'risk_at_80': float(risk[int(np.ceil(.8 * len(y))) - 1])}

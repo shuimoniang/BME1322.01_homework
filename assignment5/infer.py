@@ -64,6 +64,9 @@ def write_predictions(path, probs):
                        [int(row.argmax()), format(float(row.max()), '.9g')])
 
 
+strict_risk_curve = risk_curve
+
+
 def inference(ckpt, data, out, split='test', batch_size=256, workers=4, device='auto', verify=False):
     device, out = select_device(device), Path(out)
     model, ck = load_checkpoint(ckpt, device)
@@ -102,8 +105,8 @@ def inference(ckpt, data, out, split='test', batch_size=256, workers=4, device='
     y = arrays[split+'_y']
     result['temperature'] = temperature
     result['calibrated'] = metrics(calibrated, y)
-    result['risk_curve'] = risk_curve(probs, y)
-    result['calibrated_risk_curve'] = risk_curve(calibrated, y)
+    result['risk_curve'] = strict_risk_curve(probs, y)
+    result['calibrated_risk_curve'] = strict_risk_curve(calibrated, y)
     result['reliability'] = calibration_bins(probs, y)
     result['calibrated_reliability'] = calibration_bins(calibrated, y)
     save_json(out.with_suffix('.metrics.json'), result)
@@ -139,11 +142,11 @@ def main():
     p.add_argument('--split', choices=['train', 'val', 'test'], default='test')
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--batch-size', type=int, default=256)
-    p.add_argument('--workers', type=int, default=4)
+    p.add_argument('--workers', type=int, default=0)
     p.add_argument('--device', default='auto')
     p.add_argument('--verify', action='store_true')
     a = p.parse_args()
-    torch.set_num_threads(8)
+    torch.set_num_threads(4)
     inference(a.ckpt, a.data, a.out, a.split, a.batch_size, a.workers, a.device, a.verify)
 
 

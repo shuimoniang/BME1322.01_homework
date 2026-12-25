@@ -6,6 +6,10 @@ from train import run_training
 from utils import save_json
 
 
+# 主实验和所有消融均与课程 CNN 的三个阶段对齐。
+CNN_CONFIG = {'widths': [48, 96, 192]}
+
+
 def specifications():
     jobs = []
     for name in ['mlp', 'cnn', 'vit']:
@@ -14,10 +18,13 @@ def specifications():
     jobs += [('mlp_wide', 'mlp', {'model_config': {'hidden': 512}}),
              ('vit_no_position', 'vit', {'model_config': {'no_position': True}}),
              ('cnn_border', 'cnn', {'mask': 'border'}), ('cnn_center', 'cnn', {'mask': 'center'})]
+    for _, model, kwargs in jobs:
+        if model == 'cnn':
+            kwargs['model_config'] = CNN_CONFIG
     return jobs
 
 
-def run_ablations(data, output, epochs=40, workers=4, device='auto', threads=8, smoke=False):
+def run_ablations(data, output, epochs=40, workers=4, device='auto', threads=4, smoke=False):
     output = Path(output)
     results = {}
     for key, model, kwargs in specifications():

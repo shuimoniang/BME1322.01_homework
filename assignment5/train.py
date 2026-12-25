@@ -4,6 +4,8 @@ import copy
 import csv
 import json
 import math
+import sys
+from functools import wraps
 import time
 from pathlib import Path
 import psutil
@@ -28,11 +30,65 @@ def predict(model, loader, device, logits=False):
 def lr_factor(step, total, warm):
     if step < warm:
         return (step + 1) / max(warm, 1)
-    return .5 * (1 + math.cos(math.pi * (step - warm) / max(total - warm, 1)))
+    return .5 * (1 + math.cos(math.pi * ((step - warm) / max(total - warm, 1))))
 
 
+def performance_cpus():
+    """Windows 混合架构上，每个高性能物理核选一个当前允许使用的逻辑核。"""
+    if sys.platform != 'win32':
+        return []
+    import ctypes
+    import struct
+    query = ctypes.windll.kernel32.GetLogicalProcessorInformationEx
+    size = ctypes.c_ulong()
+    query(0, None, ctypes.byref(size))
+    if not size.value or struct.calcsize('P') != 8:
+        return []
+    buf = ctypes.create_string_buffer(size.value)
+    if not query(0, buf, ctypes.byref(size)):
+        return []
+    cores = []
+    pos = 0
+    while pos < size.value:
+        length = struct.unpack_from('I', buf, pos+4)[0]
+        if length < 48 or pos+length > size.value or struct.unpack_from('H',buf,pos+40)[0] != 0:
+            return []
+        efficiency = buf.raw[pos+9]
+        mask = struct.unpack_from('Q', buf, pos+32)[0]
+        cores.append((efficiency, mask))
+        pos += length
+    if len({e for e,_ in cores}) < 2:
+        return []
+    best = max(e for e,_ in cores)
+    allowed = psutil.Process().cpu_affinity()
+    selected = []
+    for level, mask in cores:
+        candidates = [i for i in allowed if mask & (1 << i)]
+        if level == best and candidates:
+            selected.append(min(candidates))
+    return selected
+
+
+def pin_training(fn):
+    """只临时限制本次训练进程，原有亲和性在退出时恢复。"""
+    @wraps(fn)
+    def run(*args, **kwargs):
+        cores = performance_cpus()
+        if len(cores) < 4 or torch.cuda.is_available():
+            return fn(*args, **kwargs)
+        proc = psutil.Process()
+        original = proc.cpu_affinity()
+        try:
+            proc.cpu_affinity(cores)
+            return fn(*args, **kwargs)
+        finally:
+            proc.cpu_affinity(original)
+    return run
+
+
+@pin_training
 def run_training(model_name, seed, out, data=DEFAULT_DATA, epochs=40, workers=4,
-                 device='auto', fraction=1., mask='full', model_config=None, threads=8,
+                 device='auto', fraction=1., mask='full', model_config=None, threads=4,
                  smoke=False):
     out = Path(out)
     model_config = model_config or {}
@@ -40,7 +96,8 @@ def run_training(model_name, seed, out, data=DEFAULT_DATA, epochs=40, workers=4,
     dev = select_device(device)
     config = dict(model=model_name, seed=seed, epochs=epochs, workers=workers,
                   device=str(dev), fraction=fraction, mask=mask, model_config=model_config,
-                  threads=threads, smoke=smoke, lr=.001, wd=.05, batch=128, smoothing=.1)
+                  threads=threads, cpu_affinity=psutil.Process().cpu_affinity() if sys.platform=='win32' else None,
+                  smoke=smoke, lr=.001, wd=.05, batch=128, smoothing=.1)
     stamp = identity(config, data)
     manifest = out / 'manifest.json'
     if manifest.exists():
@@ -87,7 +144,7 @@ def run_training(model_name, seed, out, data=DEFAULT_DATA, epochs=40, workers=4,
                 loss_sum += loss.item() * len(y)
                 n += len(y)
                 memory = process.memory_info().rss
-                for child in process.children(recursive=True):
+                for child in (process.children() if batch % 12 == 0 else []):
                     try:
                         memory += child.memory_info().rss
                     except psutil.Error:
@@ -132,7 +189,7 @@ def main():
     p.add_argument('--epochs', type=int, default=40)
     p.add_argument('--workers', type=int, default=4)
     p.add_argument('--device', default='auto')
-    p.add_argument('--threads', type=int, default=8)
+    p.add_argument('--threads', type=int, default=4)
     a = p.parse_args()
     run_training(a.model, a.seed, a.out, a.data, a.epochs, a.workers, a.device, threads=a.threads)
 

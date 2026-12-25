@@ -62,8 +62,71 @@ class Derma(Dataset):
         return len(self.labels)
 
     def __getitem__(self, i):
+        if isinstance(i, tuple):
+            seed, i = i
+            if getattr(self, '_epoch_seed', None) != seed:
+                self._epoch_seed = seed
+                torch.manual_seed(seed + torch.utils.data.get_worker_info().id)
         x = self.tf(Image.fromarray(self.images[i]))
         return self.normalize(apply_mask(x, self.mask)), int(self.labels[i])
+
+
+class EpochBatches(torch.utils.data.BatchSampler):
+    """首轮由加载器播种，后续轮在洗牌前补回参考加载器的基种子抽样。"""
+    def __iter__(self):
+        seed = self.seed
+        for indices in super().__iter__():
+            yield indices if seed is None else [(seed, i) for i in indices]
+
+
+class SplitDataset(Dataset):
+    """固定三个划分，按批次携带的划分编号路由，增强仅存在于训练集。"""
+    def __init__(self, datasets):
+        self.datasets = datasets
+
+    def __getitem__(self, item):
+        split, index = item
+        return self.datasets[split][index]
+
+    def __len__(self):
+        return sum(map(len, self.datasets))
+
+
+class SplitBatches:
+    """三种批次只共享进程，采样器、顺序、尾批规则与课程脚本一致。"""
+    def __init__(self, datasets):
+        self.split = 0
+        self.samplers = [EpochBatches(torch.utils.data.RandomSampler(datasets[0]), 128, True)]
+        for ds in datasets[1:]:
+            self.samplers.append(torch.utils.data.BatchSampler(
+                torch.utils.data.SequentialSampler(ds), 256, False))
+
+    def __iter__(self):
+        split = self.split
+        for batch in self.samplers[split]:
+            yield [(split, i) for i in batch]
+
+    def __len__(self):
+        return len(self.samplers[self.split])
+
+
+class SplitView:
+    """顺序调用的加载器视图。每次迭代对应参考脚本一次 DataLoader 基种子抽样。"""
+    def __init__(self, pool, split):
+        self.pool, self.split = pool, split
+        self.num_workers = pool.num_workers
+        self.dataset = pool.dataset.datasets[split]
+
+    def __len__(self):
+        return len(self.pool.batch_sampler.samplers[self.split])
+
+    def __iter__(self):
+        batches = self.pool.batch_sampler
+        batches.split = self.split
+        # 创建迭代器时由 PyTorch 自动抽一次，此后复用进程时显式补抽。
+        seed = None if self.pool._iterator is None else torch.empty((), dtype=torch.int64).random_().item()
+        batches.samplers[0].seed = seed
+        return iter(self.pool)
 
 
 def make_loaders(arrays, workers=4, fraction=1., mask='full'):
@@ -71,7 +134,9 @@ def make_loaders(arrays, workers=4, fraction=1., mask='full'):
     ids = np.arange(len(arrays['train_y'])) if fraction == 1 else nested_indices(arrays['train_y'], fraction)
     datasets = [Derma(arrays['train_x'][ids], arrays['train_y'][ids], True, mask)]
     datasets += [Derma(arrays[s + '_x'], arrays[s + '_y'], mask=mask) for s in ('val', 'test')]
-    loaders = [DataLoader(ds, batch_size=128 if i == 0 else 256, shuffle=i == 0,
-                          num_workers=workers, drop_last=i == 0, pin_memory=i == 0)
-               for i, ds in enumerate(datasets)]
-    return loaders, ids
+    if workers:
+        pool = DataLoader(SplitDataset(datasets), batch_sampler=SplitBatches(datasets),
+                          num_workers=workers, persistent_workers=True, pin_memory=torch.cuda.is_available())
+        return [SplitView(pool, i) for i in range(3)], ids
+    return [DataLoader(ds, batch_size=128 if i == 0 else 256, shuffle=i == 0, drop_last=i == 0)
+            for i, ds in enumerate(datasets)], ids

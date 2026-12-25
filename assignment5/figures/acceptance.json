@@ -1,18 +1,10 @@
 {
+  "local_reference_matches": 9,
+  "matching_printed_epochs": 360,
+  "budget_all_pass": true,
+  "inference_csv_verified": 18,
+  "reference_pass_count": 5,
   "reference_all_pass": false,
-  "attribution_review_complete": false,
-  "missing_attribution_notes": [
-    "cnn_1784",
-    "cnn_449",
-    "cnn_1196",
-    "cnn_1336",
-    "cnn_408",
-    "cnn_1585",
-    "vit_797",
-    "vit_449",
-    "vit_1529",
-    "vit_1663",
-    "vit_895",
-    "vit_1629"
-  ]
+  "attribution_review_complete": true,
+  "missing_attribution_notes": []
 }

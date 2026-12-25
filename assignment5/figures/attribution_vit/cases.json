@@ -7,23 +7,23 @@
       "group": "correct_high",
       "truth": 6,
       "pred": 6,
-      "confidence": 0.9290234446525574,
+      "confidence": 0.9269901514053345,
       "figure": "correct_high_0797.png",
       "grid": "correct_high_0797_7x7.npy",
       "checks": {
-        "attention_forward_max_delta": 1.862645149230957e-08
+        "attention_forward_max_delta": 9.313225746154785e-09
       }
     },
     {
-      "index": 449,
+      "index": 757,
       "group": "correct_high",
       "truth": 6,
       "pred": 6,
-      "confidence": 0.9266758561134338,
-      "figure": "correct_high_0449.png",
-      "grid": "correct_high_0449_7x7.npy",
+      "confidence": 0.9262558221817017,
+      "figure": "correct_high_0757.png",
+      "grid": "correct_high_0757_7x7.npy",
       "checks": {
-        "attention_forward_max_delta": 5.587935447692871e-09
+        "attention_forward_max_delta": 9.313225746154785e-09
       }
     },
     {
@@ -31,21 +31,21 @@
       "group": "correct_low",
       "truth": 5,
       "pred": 5,
-      "confidence": 0.2691304683685303,
+      "confidence": 0.2501945495605469,
       "figure": "correct_low_1529.png",
       "grid": "correct_low_1529_7x7.npy",
       "checks": {
-        "attention_forward_max_delta": 3.5762786865234375e-07
+        "attention_forward_max_delta": 8.940696716308594e-08
       }
     },
     {
-      "index": 1663,
+      "index": 1232,
       "group": "correct_low",
-      "truth": 4,
-      "pred": 4,
-      "confidence": 0.2835924029350281,
-      "figure": "correct_low_1663.png",
-      "grid": "correct_low_1663_7x7.npy",
+      "truth": 0,
+      "pred": 0,
+      "confidence": 0.27716344594955444,
+      "figure": "correct_low_1232.png",
+      "grid": "correct_low_1232_7x7.npy",
       "checks": {
         "attention_forward_max_delta": 8.940696716308594e-08
       }
@@ -55,23 +55,23 @@
       "group": "wrong",
       "truth": 3,
       "pred": 5,
-      "confidence": 0.9007136225700378,
+      "confidence": 0.9045419692993164,
       "figure": "wrong_0895.png",
       "grid": "wrong_0895_7x7.npy",
       "checks": {
-        "attention_forward_max_delta": 9.313225746154785e-09
+        "attention_forward_max_delta": 6.51925802230835e-09
       }
     },
     {
-      "index": 1629,
+      "index": 1711,
       "group": "wrong",
       "truth": 2,
       "pred": 5,
-      "confidence": 0.8931649327278137,
-      "figure": "wrong_1629.png",
-      "grid": "wrong_1629_7x7.npy",
+      "confidence": 0.8838327527046204,
+      "figure": "wrong_1711.png",
+      "grid": "wrong_1711_7x7.npy",
       "checks": {
-        "attention_forward_max_delta": 7.450580596923828e-09
+        "attention_forward_max_delta": 5.960464477539063e-08
       }
     }
   ]
